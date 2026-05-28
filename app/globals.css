@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* ─── Design tokens: Decor SF · luxury dark + gold ─────────────────────── */
+@theme {
+  --color-ink: #0a0806;
+  --color-ink-2: #110d09;
+  --color-ink-3: #1a140e;
+  --color-gold: #d9b44a;
+  --color-gold-bright: #f3d77c;
+  --color-gold-deep: #b88a2c;
+  --color-ivory: #f5efe2;
+  --color-sand: #c9bfa6;
+  --color-muted: #8c8169;
+  --color-line: rgba(217, 180, 74, 0.18);
+
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-brand: var(--font-cinzel), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* gold gradient text helper */
+.text-gold-grad {
+  background: linear-gradient(135deg, #f3d77c 0%, #d9b44a 45%, #b88a2c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* hairline divider */
+.rule-gold {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(217, 180, 74, 0.55),
+    transparent
+  );
+}
+
+/* glass surface */
+.glass {
+  background: rgba(26, 20, 14, 0.45);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid var(--color-line);
+}
+
+/* thin luxe scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-gold-deep), var(--color-ink-3));
+  border-radius: 9px;
+}
+
+::selection {
+  background: rgba(217, 180, 74, 0.3);
+  color: var(--color-ivory);
+}
+
+/* focus ring — accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-gold-bright);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* eyebrow label */
+.eyebrow {
+  font-family: var(--font-brand);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--color-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
